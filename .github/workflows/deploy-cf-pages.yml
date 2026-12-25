@@ -8,9 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish to Cloudflare Pages
+      - name: Create project if missing + deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=reddot-updates
+          command: |
+            pages project create reddot-updates --production-branch=main || true
+            pages deploy . --project-name=reddot-updates --branch=main
