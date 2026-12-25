@@ -1,0 +1,26 @@
+name: cf-lookup
+on:
+  push:
+    paths: ['.github/workflows/cf-lookup.yml']
+  workflow_dispatch:
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify token and list accounts
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set +e
+          echo "=== token verify ==="
+          curl -s -m 20 "https://api.cloudflare.com/client/v4/user/tokens/verify" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          echo
+          echo "=== accounts ==="
+          curl -s -m 20 "https://api.cloudflare.com/client/v4/accounts" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          echo
+          echo "=== memberships ==="
+          curl -s -m 20 "https://api.cloudflare.com/client/v4/memberships" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | head -c 2000
+          echo
