@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naija Student Money — Join the WhatsApp</title>
+<meta name="description" content="Daily ways Nigerian students make real money. Join the free WhatsApp community.">
+<style>
+  :root{--green:#075E54;--light:#25D366;--cream:#f7f5f0;--ink:#111}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 20px 60px}
+  .badge{display:inline-block;background:#e8f5e9;color:var(--green);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+  h1{font-size:2.1rem;line-height:1.15;margin:14px 0 10px}
+  h1 span{color:var(--green)}
+  .sub{font-size:1.05rem;color:#444;margin:0 0 22px}
+  .cta{display:block;text-align:center;background:var(--light);color:#fff;font-weight:700;font-size:1.1rem;padding:16px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(37,211,102,.35)}
+  .cta:active{transform:scale(.99)}
+  .note{font-size:13px;color:#777;text-align:center;margin-top:10px}
+  .card{background:#fff;border-radius:16px;padding:20px;margin:22px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  h2{font-size:1.2rem;margin:0 0 12px}
+  ul{margin:0;padding-left:18px}
+  li{margin:8px 0}
+  .ref input,.ref button{font:inherit}
+  .ref input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px}
+  .ref button{width:100%;background:var(--green);color:#fff;border:0;padding:13px;border-radius:10px;font-weight:600}
+  .out{font-size:13px;word-break:break-all;background:#f3f3f3;padding:10px;border-radius:8px;margin-top:10px;display:none}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:9px 6px;border-bottom:1px solid #eee}
+  td:last-child{text-align:right;font-weight:700;color:var(--green)}
+  footer{font-size:13px;color:#888;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">🔥 Free WhatsApp community</span>
+  <h1>Stop asking <span>“how do students make money?”</span> — join and find out daily.</h1>
+  <p class="sub">Real ways Nigerian students make money. Daily tips, student-friendly methods, zero spam. Free to join.</p>
+
+  <a class="cta" id="joinBtn" href="#">👉 Join the WhatsApp Community</a>
+  <p class="note">1,000+ students. Enter / leave anytime.</p>
+
+  <div class="card">
+    <h2>What you get</h2>
+    <ul>
+      <li>💡 One money-making idea a day — built for student schedule &amp; budget</li>
+      <li>🧠 Free guides: freelancing, reselling, tutoring, online gigs</li>
+      <li>🤝 Support, questions and people doing the same thing</li>
+      <li>⚡ First dibs on resources, links and opportunities</li>
+    </ul>
+  </div>
+
+  <div class="card ref">
+    <h2>🎁 Invite friends, climb the leaderboard</h2>
+    <p style="margin:0 0 10px;color:#555;font-size:15px">Get your personal link. Every friend who joins through it counts for you.</p>
+    <input id="name" placeholder="Your name (e.g. Tunde)">
+    <button id="gen">Get my referral link</button>
+    <div class="out" id="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Top referrers</h2>
+    <table id="board"><tr><td>No referrals yet — be the first!</td><td></td></tr></table>
+  </div>
+
+  <footer>Built for Naija students. Share the page, not just the link.</footer>
+</div>
+
+<script>
+/* ===== EDIT THESE 2 LINES ===== */
+const WHATSAPP_LINK = "https://chat.whatsapp.com/YOUR_GROUP_INVITE_LINK"; // paste your group/channel link
+const NICHE_NAME = "Naija Student Money";
+/* =============================== */
+
+document.title = NICHE_NAME + " — Join the WhatsApp";
+document.getElementById('joinBtn').href = WHATSAPP_LINK;
+
+// Referral tracking via URL params (?ref=name)
+const params = new URLSearchParams(location.search);
+const ref = (params.get('ref') || '').trim();
+if (ref) localStorage.setItem('referredBy', ref);
+
+function record(name){
+  if(!name || !ref) return;
+  const key = 'wa_refs';
+  const data = JSON.parse(localStorage.getItem(key) || '{}');
+  const myTags = JSON.parse(localStorage.getItem('wa_counted') || '[]');
+  const tag = name + '|' + ref;
+  if(myTags.includes(tag)) return;
+  data[ref] = (data[ref] || 0) + 1;
+  myTags.push(tag);
+  localStorage.setItem(key, JSON.stringify(data));
+  localStorage.setItem('wa_counted', JSON.stringify(myTags));
+}
+
+document.getElementById('joinBtn').addEventListener('click', () => {
+  // ask referrer?? handled by link; nothing needed
+});
+
+document.getElementById('gen').addEventListener('click', () => {
+  const name = document.getElementById('name').value.trim();
+  if(!name){ document.getElementById('name').focus(); return; }
+  const link = location.origin + location.pathname + '?ref=' + encodeURIComponent(name);
+  const out = document.getElementById('out');
+  out.style.display = 'block';
+  out.textContent = 'Your link: ' + link + '  →  copy & share it!';
+});
+
+function quietRecordOnJoin(){
+  const referrer = localStorage.getItem('referredBy');
+  if(!referrer) return;
+  const name = prompt('Joined! What is your name? (for the leaderboard)');
+  if(name) record(name.trim() || 'Anonymous');
+}
+document.getElementById('joinBtn').addEventListener('click', quietRecordOnJoin);
+
+function renderBoard(){
+  const data = JSON.parse(localStorage.getItem('wa_refs') || '{}');
+  const rows = Object.entries(data).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const t = document.getElementById('board');
+  t.innerHTML = rows.length ? rows.map(([n,c],i)=>`<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':''} ${n}</td><td>${c}</td></tr>`).join('')
+    : '<tr><td>No referrals yet — be the first!</td><td></td></tr>';
+}
+renderBoard();
+</script>
+</body>
+</html>
